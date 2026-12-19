@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content Summarizer Studio · AI Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">SummaryAI</div>
+          <div class="brand-sub">NLP Studio v2.0</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-tab="studio">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          <span>Summarize Studio</span>
+        </button>
+
+        <button class="nav-item" data-tab="dataset">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+          </svg>
+          <span>Dataset &amp; Pipeline</span>
+        </button>
+
+        <button class="nav-item" data-tab="metrics">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          <span>Evaluation &amp; Metrics</span>
+        </button>
+
+        <button class="nav-item" data-tab="logs">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
+          </svg>
+          <span>Logs &amp; API</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-card" id="sidebarStatusCard">
+          <div class="status-row">
+            <span class="pulse-dot" id="statusDot"></span>
+            <span class="status-label" id="deviceBadge">Checking device...</span>
+          </div>
+          <div class="status-meta" id="gpuNameText">Initializing runtime</div>
+        </div>
+        <div class="footer-actions">
+          <button class="icon-btn" id="themeToggle" title="Toggle theme">
+            <svg id="themeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <span id="themeLabel">Light</span>
+          </button>
+          <a href="/docs" target="_blank" class="icon-btn" title="Open FastAPI Swagger Docs">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+            <span>API Docs</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Summarize Studio</h1>
+          <p class="subtitle" id="pageSubtitle">Transform long dialogues, meetings, PDFs, and articles into crisp AI summaries.</p>
+        </div>
+        <div class="topbar-right">
+          <div class="model-pill" title="Active summarization model">
+            <span class="model-pill-label">MODEL</span>
+            <select id="modelSelect" class="model-select"></select>
+          </div>
+        </div>
+      </header>
+
+      <!-- TAB 1: SUMMARIZE STUDIO -->
+      <section class="tab-panel active" id="tab-studio">
+        <!-- Quick Overview KPI Strip -->
+        <div class="kpi-strip">
+          <div class="kpi-card">
+            <div class="kpi-label">Summaries Generated</div>
+            <div class="kpi-value" id="kpiTotalRuns">0</div>
+            <div class="kpi-hint">Saved in local history</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Best ROUGE-1 Score</div>
+            <div class="kpi-value accent-text" id="kpiRouge1">—</div>
+            <div class="kpi-hint">Evaluated on SAMSum test</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Dataset Records</div>
+            <div class="kpi-value" id="kpiDatasetCount">—</div>
+            <div class="kpi-hint">Train · Val · Test splits</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Pipeline Readiness</div>
+            <div class="kpi-value success-text" id="kpiPipelineStatus">Checking</div>
+            <div class="kpi-hint" id="kpiPipelineHint">5-stage ML architecture</div>
+          </div>
+        </div>
+
+        <!-- Sample Presets Bar -->
+        <div class="preset-bar">
+          <span class="preset-label">Try a sample:</span>
+          <div class="preset-pills" id="presetPills"></div>
+        </div>
+
+        <!-- Split Workspace -->
+        <div class="studio-grid">
+          <!-- Left: Input Panel -->
+          <div class="card panel-card">
+            <div class="card-header">
+              <div class="card-title">
+                <span>Source Content</span>
+                <span class="badge subtle" id="inputWordBadge">0 words</span>
+              </div>
+              <div class="card-actions">
+                <label class="btn btn-ghost btn-sm file-btn" title="Upload .txt, .md, or .pdf">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                  Upload File
+                  <input type="file" id="fileInput" accept=".txt,.md,.pdf,.csv,.log" hidden />
+                </label>
+                <button class="btn btn-ghost btn-sm" id="clearInputBtn">Clear</button>
+              </div>
+            </div>
+
+            <textarea
+              id="inputText"
+              class="editor-textarea"
+              placeholder="Paste a conversation, meeting transcript, news article, or upload a .txt / .pdf file here..."
+            ></textarea>
+
+            <div class="meta-bar">
+              <span id="inputMetaChars">0 characters</span>
+              <span>·</span>
+              <span id="inputMetaRead">0 sec read</span>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls-box">
+              <div class="length-row">
+                <span class="ctrl-label">Summary Length</span>
+                <div class="segmented" id="lengthPresets">
+                  <button class="seg-btn" data-min="15" data-max="64">Concise</button>
+                  <button class="seg-btn active" data-min="25" data-max="128">Balanced</button>
+                  <button class="seg-btn" data-min="60" data-max="220">Detailed</button>
+                </div>
+                <button class="btn btn-link btn-sm" id="toggleAdvanced">Advanced ▾</button>
+              </div>
+
+              <div class="advanced-panel hidden" id="advancedPanel">
+                <div class="slider-group">
+                  <div class="slider-head"><span>Min Length (tokens)</span><strong id="minLenVal">25</strong></div>
+                  <input type="range" id="minLenRange" min="10" max="150" value="25" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-head"><span>Max Length (tokens)</span><strong id="maxLenVal">128</strong></div>
+                  <input type="range" id="maxLenRange" min="40" max="320" value="128" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-head"><span>Beam Search</span><strong id="beamsVal">4</strong></div>
+                  <input type="range" id="beamsRange" min="1" max="8" value="4" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-head"><span>Length Penalty</span><strong id="penaltyVal">0.8</strong></div>
+                  <input type="range" id="penaltyRange" min="0.4" max="2.0" step="0.1" value="0.8" />
+                </div>
+              </div>
+
+              <button class="btn btn-primary btn-block" id="summarizeBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
+                </svg>
+                <span>Generate Summary</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Output Panel -->
+          <div class="card panel-card output-card">
+            <div class="card-header">
+              <div class="card-title">
+                <span>AI Summary</span>
+                <span class="badge accent" id="outputModelBadge">Ready</span>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-ghost btn-sm" id="copyBtn" disabled>Copy</button>
+                <button class="btn btn-ghost btn-sm" id="downloadBtn" disabled>Export .txt</button>
+              </div>
+            </div>
+
+            <div class="output-body" id="outputBody">
+              <div class="empty-state" id="outputEmpty">
+                <div class="empty-icon">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
+                  </svg>
+                </div>
+                <h3>Ready to summarize</h3>
+                <p>Choose a sample preset or paste your text on the left, then click <strong>Generate Summary</strong>.</p>
+              </div>
+
+              <div class="loading-state hidden" id="outputLoading">
+                <div class="spinner"></div>
+                <h3 id="loadingText">Generating concise summary...</h3>
+                <p id="loadingTimer">Elapsed: 0.0s</p>
+              </div>
+
+              <div class="summary-result hidden" id="outputResult">
+                <div class="summary-text" id="summaryText"></div>
+              </div>
+            </div>
+
+            <div class="result-stats hidden" id="resultStats">
+              <div class="stat-box">
+                <span class="stat-k">Compression</span>
+                <span class="stat-v accent-text" id="statCompression">—</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-k">Words Saved</span>
+                <span class="stat-v" id="statWordsSaved">—</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-k">Time Saved</span>
+                <span class="stat-v success-text" id="statTimeSaved">—</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-k">Inference</span>
+                <span class="stat-v" id="statInference">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- History Card -->
+        <div class="card history-card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>Recent Summaries</span>
+              <span class="badge subtle" id="historyCountBadge">0</span>
+            </div>
+            <div class="card-actions">
+              <input type="text" id="historySearch" class="search-input" placeholder="Search history..." />
+              <button class="btn btn-ghost btn-sm danger-hover" id="clearHistoryBtn">Clear All</button>
+            </div>
+          </div>
+          <div class="history-list" id="historyList">
+            <div class="muted-placeholder">No summaries yet. Your generated summaries will appear here automatically.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: DATASET & PIPELINE -->
+      <section class="tab-panel" id="tab-dataset">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span>5-Stage ML Pipeline Status</span></div>
+            <button class="btn btn-ghost btn-sm" id="refreshPipelineBtn">Refresh</button>
+          </div>
+          <div class="pipeline-track" id="pipelineTrack"></div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>SAMSum Dataset Overview</span></div>
+              <span class="badge subtle" id="dsTotalBadge">Loading...</span>
+            </div>
+            <div class="chart-wrap small-chart">
+              <canvas id="datasetChart"></canvas>
+            </div>
+            <div class="ds-mini-stats" id="dsMiniStats"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>Live Reference Comparison</span></div>
+              <span class="badge accent">ROUGE Scorer</span>
+            </div>
+            <div id="comparePanel" class="compare-panel">
+              <div class="muted-placeholder">
+                Click <strong>"Summarize &amp; Compare"</strong> on any dataset sample below to benchmark the AI summary against the human-written reference summary.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>Dataset Explorer</span>
+              <div class="segmented small" id="splitTabs">
+                <button class="seg-btn active" data-split="test">Test</button>
+                <button class="seg-btn" data-split="validation">Validation</button>
+                <button class="seg-btn" data-split="train">Train</button>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-ghost btn-sm" id="dsPrevBtn">← Prev</button>
+              <span class="page-info" id="dsPageInfo">1–6</span>
+              <button class="btn btn-ghost btn-sm" id="dsNextBtn">Next →</button>
+            </div>
+          </div>
+          <div class="samples-grid" id="samplesGrid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: EVALUATION & METRICS -->
+      <section class="tab-panel" id="tab-metrics">
+        <div class="kpi-strip">
+          <div class="kpi-card">
+            <div class="kpi-label">ROUGE-1 (Unigram)</div>
+            <div class="kpi-value accent-text" id="metricR1">—</div>
+            <div class="kpi-hint">Word overlap F1</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">ROUGE-2 (Bigram)</div>
+            <div class="kpi-value" id="metricR2">—</div>
+            <div class="kpi-hint">Phrase fluency F1</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">ROUGE-L (LCS)</div>
+            <div class="kpi-value success-text" id="metricRL">—</div>
+            <div class="kpi-hint">Longest subsequence F1</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">ROUGE-Lsum</div>
+            <div class="kpi-value" id="metricRLsum">—</div>
+            <div class="kpi-hint">Summary-level LCS F1</div>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>ROUGE Score Breakdown</span></div>
+              <span class="badge subtle" id="metricMetaBadge">No run yet</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="rougeChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>Run Live Benchmark</span></div>
+              <span class="badge accent">SAMSum Test</span>
+            </div>
+            <p class="card-desc">
+              Evaluate any available summarization model directly on the SAMSum test split and save updated scores to <code>artifacts/model_evaluation/metrics.csv</code>.
+            </p>
+            <div class="form-stack">
+              <label class="field-label">
+                <span>Model to Evaluate</span>
+                <select id="evalModelSelect" class="select-input"></select>
+              </label>
+              <label class="field-label">
+                <span>Test Samples: <strong id="evalSamplesVal">10</strong></span>
+                <input type="range" id="evalSamplesRange" min="4" max="30" step="2" value="10" />
+              </label>
+              <button class="btn btn-primary" id="runEvalBtn">Run ROUGE Evaluation</button>
+              <div class="progress-wrap hidden" id="evalProgressWrap">
+                <div class="progress-bar"><div class="progress-fill" id="evalProgressFill"></div></div>
+                <span class="progress-text" id="evalProgressText">Starting...</span>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+            <h4 class="mini-heading">System Runtime</h4>
+            <div class="kv-grid" id="runtimeInfo"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: LOGS & API -->
+      <section class="tab-panel" id="tab-logs">
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>REST API Quickstart</span></div>
+              <a href="/docs" target="_blank" class="btn btn-primary btn-sm">Open Swagger UI</a>
+            </div>
+            <p class="card-desc">Integrate this summarizer directly into any app using the local FastAPI endpoints:</p>
+            <div class="code-block">
+              <div class="code-head"><span>cURL · Summarize Endpoint</span><button class="copy-code-btn" data-copy="curlSnippet">Copy</button></div>
+              <pre id="curlSnippet">curl -X POST "http://localhost:8080/api/summarize" \
+  -H "Content-Type: application/json" \
+  -d '{"text": "Your long article or chat transcript here...", "max_length": 120}'</pre>
+            </div>
+            <div class="code-block">
+              <div class="code-head"><span>Python · Requests</span><button class="copy-code-btn" data-copy="pySnippet">Copy</button></div>
+              <pre id="pySnippet">import requests
+
+resp = requests.post(
+    "http://localhost:8080/api/summarize",
+    json={"text": "Paste dialogue or document here..."}
+)
+print(resp.json()["summary"])</pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>Application Logs</span></div>
+              <button class="btn btn-ghost btn-sm" id="refreshLogsBtn">Refresh Logs</button>
+            </div>
+            <pre class="log-terminal" id="logTerminal">Loading logs...</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
